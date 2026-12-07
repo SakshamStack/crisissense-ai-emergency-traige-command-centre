@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrisisSense — AI Emergency Triage Command Center</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="disclaimer-banner" role="region" aria-label="Prototype Safety Disclaimer">
+    <strong>DECISION-SUPPORT PROTOTYPE ONLY — Not a real emergency service. Do not use for live disasters.</strong>
+  </div>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CS</div>
+        <div>
+          <h1>CrisisSense</h1>
+          <p class="subtitle">AI Emergency Triage Command Center &middot; Human-in-the-Loop</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button
+          id="refresh-btn"
+          type="button"
+          class="btn btn-secondary"
+          aria-label="Refresh incident priority queue"
+        >
+          Refresh Queue
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="panel intake-panel" aria-labelledby="intake-heading">
+      <div class="panel-header">
+        <h2 id="intake-heading">Citizen Message Intake</h2>
+        <span class="pill-note">PII auto-masked &middot; Zero-hallucination schema</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Message submission mode">
+        <button
+          id="tab-single"
+          type="button"
+          role="tab"
+          class="tab-btn active"
+          aria-selected="true"
+          aria-controls="panel-single"
+          aria-label="Switch to single message triage mode"
+        >
+          Single Message
+        </button>
+        <button
+          id="tab-bulk"
+          type="button"
+          role="tab"
+          class="tab-btn"
+          aria-selected="false"
+          aria-controls="panel-bulk"
+          aria-label="Switch to bulk paste triage mode"
+        >
+          Bulk Paste
+        </button>
+      </div>
+
+      <div id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+        <form id="single-form" novalidate>
+          <label for="single-input" class="field-label">
+            Raw citizen report (English, Hindi, Romanized Bengali, Hinglish)
+          </label>
+          <textarea
+            id="single-input"
+            name="message"
+            rows="4"
+            required
+            aria-label="Single raw citizen emergency message"
+            placeholder="e.g. Help!! Pani ghore dhuke geche Salt Lake Sector 5 e, 4 jon atke achi, ekjoner pa kete geche 😭"
+          ></textarea>
+          <div class="form-footer">
+            <button
+              id="load-sample-single"
+              type="button"
+              class="btn btn-ghost"
+              aria-label="Load sample citizen message into single input"
+            >
+              Load Sample
+            </button>
+            <button
+              id="single-submit"
+              type="submit"
+              class="btn btn-primary"
+              aria-label="Triage single citizen message"
+            >
+              Triage Message
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" hidden>
+        <form id="bulk-form" novalidate>
+          <label for="bulk-input" class="field-label">
+            Paste multiple citizen messages (one message per line)
+          </label>
+          <textarea
+            id="bulk-input"
+            name="messages_text"
+            rows="6"
+            required
+            aria-label="Bulk raw citizen emergency messages, one per line"
+            placeholder="Line 1: Ward 12 me chhat gir gayi hai, 3 log dabe hue hain&#10;Line 2: Please help water rising fast!!&#10;Line 3: Road blocked near Howrah Station, no injuries"
+          ></textarea>
+          <div class="form-footer">
+            <button
+              id="load-sample-bulk"
+              type="button"
+              class="btn btn-ghost"
+              aria-label="Load sample batch of citizen messages into bulk input"
+            >
+              Load Sample Batch
+            </button>
+            <button
+              id="bulk-submit"
+              type="submit"
+              class="btn btn-primary"
+              aria-label="Triage all pasted citizen messages"
+            >
+              Triage Bulk Batch
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div
+        id="intake-status"
+        class="status-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+    </section>
+
+    <section class="panel queue-panel" aria-labelledby="queue-heading">
+      <div class="panel-header queue-header">
+        <div>
+          <h2 id="queue-heading">Priority Triage Queue</h2>
+          <p id="queue-summary" class="queue-summary" aria-live="polite">
+            Loading incidents...
+          </p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter incident queue">
+          <button type="button" class="filter-btn active" data-filter="all" aria-label="Show all incidents">All</button>
+          <button type="button" class="filter-btn" data-filter="flagged" aria-label="Show incidents needing human verification">Needs Verification</button>
+          <button type="button" class="filter-btn" data-filter="Pending" aria-label="Show pending incidents">Pending</button>
+          <button type="button" class="filter-btn" data-filter="Confirmed" aria-label="Show confirmed incidents">Confirmed</button>
+          <button type="button" class="filter-btn" data-filter="Rejected" aria-label="Show rejected incidents">Rejected</button>
+        </div>
+      </div>
+
+      <div id="queue-list" class="queue-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
